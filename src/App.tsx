@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { CookieProvider } from './contexts/CookieContext'
-import { useLenis } from './hooks/useLenis'
 import Navbar        from './components/Navbar'
 import Hero          from './components/Hero'
 import About         from './components/About'
@@ -16,19 +15,31 @@ import Footer        from './components/Footer'
 import CookieConsent from './components/CookieConsent'
 
 function ScrollProgress() {
-  const [progress, setProgress] = useState(0)
+  const barRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    let rafId = 0
     const update = () => {
+      rafId = 0
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement
-      setProgress(scrollTop / (scrollHeight - clientHeight))
+      const maxScroll = scrollHeight - clientHeight
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio})`
+      }
     }
-    window.addEventListener('scroll', update)
-    return () => window.removeEventListener('scroll', update)
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
-  return (
-    <div id="scroll-progress"
-         style={{ width: `${progress * 100}%` }} />
-  )
+  return <div id="scroll-progress" ref={barRef} />
 }
 
 function FloatingContacts() {
@@ -71,7 +82,6 @@ function FloatingContacts() {
 }
 
 function AppInner() {
-  useLenis()
   return (
     <>
       <ScrollProgress />

@@ -49,7 +49,7 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-hidden border-y border-teal-500/20">
+    <section id="contact" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
       {/* Soft ambient background glow */}
       <div className="absolute top-0 left-1/2 w-[700px] h-[700px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2"
            style={{ background: 'radial-gradient(circle, rgba(43,196,180,0.08) 0%, transparent 70%)' }} />
@@ -58,7 +58,7 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
@@ -71,10 +71,10 @@ export default function Contact() {
           
           {/* Left: Info Cards & Map */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45 }}
             className="space-y-6"
           >
             {/* Info cards */}
@@ -170,10 +170,10 @@ export default function Contact() {
 
           {/* Right: Booking & Inquiries Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
           >
             <div className="glass-strong bg-white/95 rounded-3xl p-5 sm:p-8 border border-teal-500/25 shadow-xl">
               {status === 'sent' ? (

@@ -8,12 +8,22 @@ function ParticleCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const ctx = canvas.getContext('2d')!
-    let animId: number
-    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight }
+    let animId = 0
+    let isVisible = true
+    const resize = () => {
+      canvas.width = canvas.offsetWidth || window.innerWidth
+      canvas.height = canvas.offsetHeight || window.innerHeight
+    }
     resize()
-    window.addEventListener('resize', resize)
-    const N = 85, D = 140
+    window.addEventListener('resize', resize, { passive: true })
+
+    const isMobile = window.innerWidth < 768
+    const N = isMobile ? 28 : 55
+    const D = isMobile ? 110 : 140
+    const D2 = D * D
     type P = { x:number; y:number; vx:number; vy:number; r:number; op:number }
     const pts: P[] = Array.from({length: N}, () => ({
       x: Math.random()*canvas.width, y: Math.random()*canvas.height,
@@ -21,16 +31,22 @@ function ParticleCanvas() {
       r: Math.random()*2+1, op: Math.random()*.4+.2,
     }))
     const draw = () => {
+      if (!isVisible) {
+        animId = 0
+        return
+      }
       ctx.clearRect(0,0,canvas.width,canvas.height)
       for (const p of pts) {
         p.x+=p.vx; p.y+=p.vy
         if(p.x<0||p.x>canvas.width) p.vx*=-1
         if(p.y<0||p.y>canvas.height) p.vy*=-1
       }
+      ctx.lineWidth = .7
       for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) {
-        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, dist=Math.hypot(dx,dy)
-        if(dist<D){
-          ctx.strokeStyle=`rgba(43,196,180,${(1-dist/D)*.25})`; ctx.lineWidth=.7
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, distSq=dx*dx+dy*dy
+        if(distSq<D2){
+          const dist = Math.sqrt(distSq)
+          ctx.strokeStyle=`rgba(43,196,180,${(1-dist/D)*.25})`
           ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke()
         }
       }
@@ -40,19 +56,33 @@ function ParticleCanvas() {
       }
       animId=requestAnimationFrame(draw)
     }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+        if (isVisible && !animId) animId = requestAnimationFrame(draw)
+      },
+      { threshold: 0.01 }
+    )
+    observer.observe(canvas)
     draw()
-    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize',resize) }
+
+    return () => {
+      observer.disconnect()
+      if (animId) cancelAnimationFrame(animId)
+      window.removeEventListener('resize', resize)
+    }
   },[])
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 }
 
-const c = { hidden:{}, show:{ transition:{ staggerChildren:.15, delayChildren:.3 } } }
-const item = { hidden:{opacity:0,y:40}, show:{opacity:1,y:0,transition:{duration:.8,ease:[.25,.1,.25,1]}} }
+const c = { hidden:{}, show:{ transition:{ staggerChildren:.08, delayChildren:.1 } } }
+const item = { hidden:{opacity:0,y:24}, show:{opacity:1,y:0,transition:{duration:.5,ease:[.25,.1,.25,1]}} }
 
 export default function Hero() {
   const { t } = useLanguage()
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] border-b border-teal-500/20 pt-24">
+    <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-x-clip bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] border-b border-teal-500/20 pt-24">
       <ParticleCanvas />
       
       {/* Soft luminous ambient glows */}

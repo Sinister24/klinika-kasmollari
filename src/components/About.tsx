@@ -3,13 +3,13 @@ import { motion, useInView } from 'framer-motion'
 import { AnimatedCounter } from './ui/AnimatedCounter'
 import { useLanguage } from '../contexts/LanguageContext'
 
-const fadeUp = { hidden:{opacity:0,y:30}, show:{opacity:1,y:0,transition:{duration:.8,ease:[.25,.1,.25,1]}} }
-const stagger = { show:{ transition:{ staggerChildren:.15 } } }
+const fadeUp = { hidden:{opacity:0,y:20}, show:{opacity:1,y:0,transition:{duration:.5,ease:[.25,.1,.25,1]}} }
+const stagger = { show:{ transition:{ staggerChildren:.08 } } }
 
 export default function About() {
   const { t } = useLanguage()
   const ref  = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.1 })
+  const inView = useInView(ref, { once: true, amount: 0.02 })
   const stats = [
     { value:5000, suffix:'+', label:t.about.stats.patients    },
     { value:15,   suffix:'+', label:t.about.stats.years       },
@@ -17,7 +17,7 @@ export default function About() {
     { value:3,    suffix:'',  label:t.about.stats.specialists  },
   ]
   return (
-    <section id="about" className="relative py-28 overflow-hidden bg-white">
+    <section id="about" className="relative py-28 overflow-x-clip bg-white">
       {/* Subtle mint/teal ambient background orb */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
            style={{background:'radial-gradient(circle,rgba(43,196,180,0.08) 0%,transparent 70%)',transform:'translate(30%,-20%)'}} />
@@ -54,10 +54,10 @@ export default function About() {
           </motion.div>
 
           {/* Right Collage */}
-          <motion.div initial={{opacity:0,x:50}} animate={inView?{opacity:1,x:0}:{}}
-            transition={{duration:1,ease:[.25,.1,.25,1],delay:.2}} className="relative mt-4 sm:mt-0">
+          <motion.div initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{ once: true, amount: 0.02 }}
+            transition={{duration:0.55,ease:[.25,.1,.25,1]}} className="relative mt-4 sm:mt-0">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-              <img src="/images/treatment-room-1.jpg" alt="Interior" className="w-full h-[340px] sm:h-[480px] object-cover" />
+              <img src="/images/treatment-room-1.jpg" alt="Interior" loading="lazy" decoding="async" className="w-full h-[340px] sm:h-[480px] object-cover" />
               <div className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(15,23,42,0.45) 0%,transparent 40%)'}} />
             </div>
 
@@ -78,7 +78,7 @@ export default function About() {
 
             {/* Inset floating photo */}
             <div className="absolute -top-3 -right-2 sm:-top-6 sm:-right-6 w-28 h-28 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-3 sm:border-4 border-white shadow-xl">
-              <img src="/images/clinic-glass.jpg" alt="Clinic Interior" className="w-full h-full object-cover" />
+              <img src="/images/clinic-glass.jpg" alt="Clinic Interior" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
           </motion.div>
         </div>

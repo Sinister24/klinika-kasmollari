@@ -63,7 +63,7 @@ export default function Tourism() {
   return (
     <section
       id="tourism"
-      className="relative py-28 bg-white overflow-hidden"
+      className="relative py-28 bg-white overflow-x-clip"
     >
       {/* Ambient orbs */}
       <div
@@ -81,7 +81,7 @@ export default function Tourism() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -138,10 +138,10 @@ export default function Tourism() {
 
           {/* Photo collage */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45 }}
           >
             <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-6 flex items-center gap-2">
               <MapPin size={22} className="text-teal-500" />
@@ -151,16 +151,17 @@ export default function Tourism() {
               {photos.map((photo, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  whileHover={{ scale: 1.02, y: -3 }}
-                  className={`relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 ${photo.span}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.02 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  className={`relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 transition-transform duration-300 hover:-translate-y-1 ${photo.span}`}
                 >
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${photo.objectPos} transition-transform duration-700 group-hover:scale-105`}
                   />
                   <div
@@ -181,10 +182,10 @@ export default function Tourism() {
 
           {/* Places to Visit & What to Do in Pogradec */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
             className="space-y-4"
           >
             {/* Interactive Tab Switcher */}

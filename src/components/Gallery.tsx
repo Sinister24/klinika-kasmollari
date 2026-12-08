@@ -53,7 +53,7 @@ export default function Gallery() {
   const { t } = useLanguage()
 
   return (
-    <section id="gallery" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-hidden border-y border-teal-500/20">
+    <section id="gallery" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
       {/* Background ambient radial glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
            style={{ background: 'radial-gradient(circle, rgba(43,196,180,0.07) 0%, transparent 70%)' }} />
@@ -63,7 +63,7 @@ export default function Gallery() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -77,17 +77,18 @@ export default function Gallery() {
           {cases.map((c, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.7, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="glass bg-white rounded-3xl overflow-hidden p-4 group transition-all duration-500 hover:border-teal-500/40 hover:shadow-[0_15px_40px_rgba(43,196,180,0.16)] border border-teal-500/20 shadow-md"
+              viewport={{ once: true, amount: 0.02 }}
+              transition={{ duration: 0.45, delay: i * 0.05 }}
+              className="glass bg-white rounded-3xl overflow-hidden p-4 group transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-500/40 hover:shadow-[0_15px_40px_rgba(43,196,180,0.16)] border border-teal-500/20 shadow-md"
             >
               <div className="relative rounded-2xl overflow-hidden" style={{ aspectRatio: '1/1' }}>
                 <img
                   src={c.img}
                   alt={t.gallery.cases[i]?.label || 'Zirconia Case'}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
@@ -116,7 +117,7 @@ export default function Gallery() {
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.6 }}
             className="flex flex-col items-center mb-12 text-center"
           >
@@ -131,17 +132,18 @@ export default function Gallery() {
             {clinicEnvironment.map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: .95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                whileHover={{ scale: 1.02, y: -4 }}
-                className="relative rounded-2xl overflow-hidden group cursor-pointer glass bg-white border border-teal-500/15 shadow-md"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.4, delay: i * 0.04 }}
+                className="relative rounded-2xl overflow-hidden group cursor-pointer glass bg-white border border-teal-500/15 shadow-md transition-transform duration-300 hover:-translate-y-1"
                 style={{ aspectRatio: item.aspect }}
               >
                 <img
                   src={item.src}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div
@@ -162,7 +164,7 @@ export default function Gallery() {
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.6 }}
             className="flex flex-col items-center mb-8 text-center"
           >
@@ -178,16 +180,17 @@ export default function Gallery() {
             ].map((c, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="relative rounded-2xl overflow-hidden h-60 sm:h-72 group border border-teal-500/20 shadow-xl"
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="relative rounded-2xl overflow-hidden h-60 sm:h-72 group border border-teal-500/20 shadow-xl transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
                   src={c.img}
                   alt={c.label}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div

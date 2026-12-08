@@ -25,7 +25,7 @@ function ReviewCard({ review }: { review: typeof reviews[0] }) {
       <div className="flex items-center gap-3 pt-2 border-t border-slate-100">
         <div className="w-9 h-9 rounded-full overflow-hidden bg-teal-500/15 flex items-center justify-center flex-shrink-0 border border-teal-500/25">
           {review.img
-            ? <img src={review.img} alt={review.name} className="w-full h-full object-cover" />
+            ? <img src={review.img} alt={review.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             : <span className="text-teal-700 font-bold text-sm">{review.name[0]}</span>
           }
         </div>
@@ -43,12 +43,12 @@ export default function Testimonials() {
   const doubled = [...reviews, ...reviews]
 
   return (
-    <section className="relative py-28 bg-white overflow-hidden">
+    <section className="relative py-28 bg-white overflow-x-clip">
       <div className="max-w-7xl mx-auto px-6 mb-16 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center"
         >
@@ -59,7 +59,7 @@ export default function Testimonials() {
       </div>
 
       {/* Infinite marquee row 1 */}
-      <div className="relative mb-6 overflow-hidden">
+      <div className="relative mb-6 overflow-x-clip">
         <div className="flex animate-marquee" style={{ width: 'max-content' }}>
           {doubled.map((r, i) => <ReviewCard key={`a-${i}`} review={r} />)}
         </div>
@@ -68,8 +68,8 @@ export default function Testimonials() {
       </div>
 
       {/* Row 2 reversed */}
-      <div className="relative overflow-hidden">
-        <div className="flex" style={{ animation: 'marquee 40s linear infinite reverse', width: 'max-content' }}>
+      <div className="relative overflow-x-clip">
+        <div className="flex will-change-transform" style={{ animation: 'marquee 40s linear infinite reverse', width: 'max-content' }}>
           {[...doubled].reverse().map((r, i) => <ReviewCard key={`b-${i}`} review={r} />)}
         </div>
         <div className="absolute inset-y-0 left-0 w-12 sm:w-36 pointer-events-none" style={{ background: 'linear-gradient(to right, #EFF9F6, transparent)' }} />

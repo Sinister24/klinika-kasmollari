@@ -9,7 +9,7 @@ export default function Services() {
   const services = Object.values(t.services.items)
 
   return (
-    <section id="services" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] border-y border-teal-500/20">
+    <section id="services" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] border-y border-teal-500/20 overflow-x-clip">
       {/* Decorative subtle medical grid */}
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
            style={{backgroundImage:'linear-gradient(rgba(43,196,180,1) 1px,transparent 1px),linear-gradient(90deg,rgba(43,196,180,1) 1px,transparent 1px)',backgroundSize:'50px 50px'}} />
@@ -18,7 +18,7 @@ export default function Services() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -33,12 +33,11 @@ export default function Services() {
             return (
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.5, delay: i * 0.05, ease: [0.25, 0.1, 0.25, 1] }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                className="glass bg-white/95 rounded-2xl p-6 group cursor-default transition-all duration-300 hover:border-teal-500/40 hover:shadow-[0_12px_35px_rgba(43,196,180,0.16)] border border-teal-500/15 relative overflow-hidden shadow-sm"
+                viewport={{ once: true, amount: 0.02 }}
+                transition={{ duration: 0.38, delay: Math.min(i * 0.03, 0.18), ease: [0.25, 0.1, 0.25, 1] }}
+                className="glass bg-white/95 rounded-2xl p-6 group cursor-default transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-500/40 hover:shadow-[0_12px_35px_rgba(43,196,180,0.16)] border border-teal-500/15 relative overflow-hidden shadow-sm"
               >
                 {/* Hover radiant glow */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
@@ -59,7 +58,7 @@ export default function Services() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mt-16"
         >

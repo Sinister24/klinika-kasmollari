@@ -13,9 +13,17 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [mobileOpen])
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -39,7 +47,9 @@ export default function Navbar() {
 
   const scrollTo = (href: string) => {
     setMobileOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    requestAnimationFrame(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   return (
@@ -135,7 +145,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl flex flex-col pt-24 px-6 sm:px-8 gap-4 border-l border-teal-500/20 shadow-2xl overflow-y-auto max-h-screen pb-12"
+            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl flex flex-col pt-24 px-6 sm:px-8 gap-4 border-l border-teal-500/20 shadow-2xl overflow-y-auto overscroll-contain max-h-screen pb-12"
           >
             {navLinks.map((link, i) => (
               <motion.button key={link.href}

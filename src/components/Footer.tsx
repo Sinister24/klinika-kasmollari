@@ -17,7 +17,7 @@ export default function Footer() {
   const scrollTo = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <footer className="relative bg-white overflow-hidden border-t-2 border-teal-500/20">
+    <footer className="relative bg-white overflow-x-clip border-t-2 border-teal-500/20">
       {/* Subtle top teal glow line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-0.5"
            style={{ background: 'linear-gradient(90deg, transparent, rgba(43,196,180,0.5), transparent)' }} />

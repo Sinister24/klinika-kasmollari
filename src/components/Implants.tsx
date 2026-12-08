@@ -30,7 +30,7 @@ export default function Implants() {
   const { t } = useLanguage()
 
   return (
-    <section id="implants" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-hidden border-y border-teal-500/20">
+    <section id="implants" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
       {/* Decorative ambient background orb */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
            style={{background:'radial-gradient(circle,rgba(43,196,180,0.12) 0%,transparent 70%)',transform:'translate(30%,-50%)'}} />
@@ -39,7 +39,7 @@ export default function Implants() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -52,10 +52,10 @@ export default function Implants() {
           
           {/* Left: Why MegaGen */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45 }}
           >
             <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-6">{t.implants.why}</h3>
             <div className="space-y-3">
@@ -90,10 +90,10 @@ export default function Implants() {
 
           {/* Right: Healing timeline */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.02 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
           >
             <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-8">{t.implants.timeline.title}</h3>
             <div className="relative">
@@ -123,7 +123,7 @@ export default function Implants() {
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.6 }}
         >
           <h3 className="font-display font-bold text-3xl text-slate-900 mb-8 text-center">{t.implants.faq.title}</h3>
