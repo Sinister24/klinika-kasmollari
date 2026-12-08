@@ -1,8 +1,10 @@
 import { MapPin, Phone, Clock, Instagram } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { useCookieConsent } from '../contexts/CookieContext'
 
 export default function Footer() {
   const { t } = useLanguage()
+  const { openSettings } = useCookieConsent()
   const navLinks = [
     { href: '#about',    label: t.nav.about    },
     { href: '#services', label: t.nav.services },
@@ -98,7 +100,16 @@ export default function Footer() {
 
         <div className="border-t border-teal-500/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-xs">{t.footer.rights}</p>
-          <p className="text-slate-500 text-xs">{t.footer.madeWith}</p>
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <button
+              type="button"
+              onClick={openSettings}
+              className="text-teal-700 hover:text-teal-800 text-xs font-medium underline underline-offset-4 cursor-pointer transition-colors"
+            >
+              {t.cookies.footerLink}
+            </button>
+            <p className="text-slate-500 text-xs">{t.footer.madeWith}</p>
+          </div>
         </div>
       </div>
     </footer>

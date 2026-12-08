@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Clock, MessageCircle, Send, Instagram } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { useCookieConsent } from '../contexts/CookieContext'
 
 export default function Contact() {
   const { t } = useLanguage()
+  const { mapsAllowed, savePreferences } = useCookieConsent()
   const [form, setForm]       = useState({ name: '', phone: '', service: '', message: '' })
   const [status, setStatus]   = useState<'idle' | 'sending' | 'sent'>('idle')
 
@@ -131,13 +133,34 @@ export default function Contact() {
 
             {/* Map embed */}
             <div className="glass bg-white rounded-3xl overflow-hidden h-60 relative border border-teal-500/20 shadow-md">
-              <iframe
-                src="https://maps.google.com/maps?q=Rruga+1+Qershori,+Pogradec,+Albania&output=embed&z=15"
-                className="w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Klinika Kasmollari Location"
-              />
+              {mapsAllowed ? (
+                <iframe
+                  src="https://maps.google.com/maps?q=Rruga+1+Qershori,+Pogradec,+Albania&output=embed&z=15"
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Klinika Kasmollari Location"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/70 flex flex-col items-center justify-center text-center px-6">
+                  <div className="w-10 h-10 rounded-xl gradient-teal flex items-center justify-center text-white shadow-sm mb-2.5">
+                    <MapPin size={18} />
+                  </div>
+                  <p className="font-display font-semibold text-slate-900 text-sm mb-1">
+                    {t.cookies.mapBlockedTitle}
+                  </p>
+                  <p className="text-slate-600 text-xs max-w-xs mb-3.5 leading-relaxed">
+                    {t.cookies.mapBlockedDesc}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => savePreferences(true)}
+                    className="gradient-teal text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm hover:shadow-md hover:scale-[1.02] transition-all cursor-pointer"
+                  >
+                    {t.cookies.loadMap}
+                  </button>
+                </div>
+              )}
               <a href="https://maps.app.goo.gl/XZY5kEXzaxCG3Sqi6" target="_blank" rel="noreferrer"
                  className="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md text-teal-700 text-xs font-semibold px-3.5 py-1.5 rounded-full hover:bg-teal-50 transition-colors shadow-md border border-teal-500/30">
                 Open in Google Maps ↗

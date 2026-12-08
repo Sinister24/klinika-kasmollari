@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { LanguageProvider } from './contexts/LanguageContext'
+import { CookieProvider } from './contexts/CookieContext'
 import { useLenis } from './hooks/useLenis'
 import Navbar        from './components/Navbar'
 import Hero          from './components/Hero'
@@ -12,6 +13,7 @@ import Gallery       from './components/Gallery'
 import Testimonials  from './components/Testimonials'
 import Contact       from './components/Contact'
 import Footer        from './components/Footer'
+import CookieConsent from './components/CookieConsent'
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0)
@@ -87,6 +89,7 @@ function AppInner() {
       </main>
       <Footer />
       <FloatingContacts />
+      <CookieConsent />
     </>
   )
 }
@@ -94,7 +97,9 @@ function AppInner() {
 export default function App() {
   return (
     <LanguageProvider>
-      <AppInner />
+      <CookieProvider>
+        <AppInner />
+      </CookieProvider>
     </LanguageProvider>
   )
 }

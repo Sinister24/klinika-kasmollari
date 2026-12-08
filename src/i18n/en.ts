@@ -200,6 +200,25 @@ export const en = {
     rights:     '© 2025 Klinika Kasmollari. All rights reserved.',
     madeWith:   'Crafted with ❤️ in Pogradec, Albania',
   },
+  cookies: {
+    bannerTitle:     'Cookie & Privacy Settings',
+    bannerText:      'We use essential cookies to remember your language preference, and optional external cookies to display the interactive Google Map.',
+    acceptAll:       'Accept All',
+    essentialOnly:   'Essential Only',
+    customize:       'Settings',
+    footerLink:      'Cookie Settings',
+    modalTitle:      'Manage Cookie Preferences',
+    modalDesc:       'Choose which cookies you want to allow on Klinika Kasmollari. We do not use advertising or tracking cookies.',
+    essentialTitle:  'Essential Cookies',
+    alwaysActive:    'Always Active',
+    essentialDesc:   'Stores your chosen website language and your cookie privacy choice so the site works smoothly.',
+    externalTitle:   'Interactive Map (Google Maps)',
+    externalDesc:    'Allows loading the embedded Google Map in the Contact section. Google may set third-party cookies when loaded.',
+    savePreferences: 'Save Preferences',
+    mapBlockedTitle: 'Interactive Map (Google Maps)',
+    mapBlockedDesc:  'Google Maps is paused to respect your cookie preferences.',
+    loadMap:         'Allow & Load Map',
+  },
 }
 
 export type Translations = typeof en
