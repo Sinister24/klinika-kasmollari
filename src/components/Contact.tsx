@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { MapPin, Phone, Clock, MessageCircle, Send, Instagram } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useCookieConsent } from '../contexts/CookieContext'
@@ -49,34 +48,22 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
+    <section id="contact" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
       {/* Soft ambient background glow */}
       <div className="absolute top-0 left-1/2 w-[700px] h-[700px] rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2"
            style={{ background: 'radial-gradient(circle, rgba(43,196,180,0.08) 0%, transparent 70%)' }} />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+        <div className="text-center mb-10 sm:mb-20">
           <span className="section-label">{t.contact.badge}</span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-slate-900 mb-4">{t.contact.title}</h2>
-          <p className="text-slate-600 max-w-xl mx-auto text-base">{t.contact.subtitle}</p>
-        </motion.div>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-900 mb-3 sm:mb-4">{t.contact.title}</h2>
+          <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">{t.contact.subtitle}</p>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
           
           {/* Left: Info Cards & Map */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45 }}
-            className="space-y-6"
-          >
+          <div className="space-y-5 sm:space-y-6">
             {/* Info cards */}
             <div className="glass bg-white rounded-3xl p-5 sm:p-6 space-y-4 sm:space-y-5 border border-teal-500/20 shadow-md">
               <div className="flex items-start gap-4">
@@ -166,15 +153,10 @@ export default function Contact() {
                 Open in Google Maps ↗
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Booking & Inquiries Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-          >
+          <div>
             <div className="glass-strong bg-white/95 rounded-3xl p-5 sm:p-8 border border-teal-500/25 shadow-xl">
               {status === 'sent' ? (
                 <div className="flex flex-col items-center justify-center h-full py-16 text-center gap-4">
@@ -249,7 +231,7 @@ export default function Contact() {
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

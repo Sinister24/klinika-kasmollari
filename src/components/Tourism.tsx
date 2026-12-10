@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plane, Check, Languages, MapPin, Compass, Utensils, Bike, Waves, Sun } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { MobileCarousel } from './ui/MobileCarousel'
 
 export default function Tourism() {
   const { t, language } = useLanguage()
@@ -19,7 +20,7 @@ export default function Tourism() {
              language === 'es' ? 'Pogradec y el Lago Ohrid' :
              'Pogradec & Lake Ohrid Panorama',
       tag: language === 'sq' ? 'Pamje Panoramike' : 'Panoramic View',
-      span: 'col-span-2 h-56 sm:h-64',
+      span: 'sm:col-span-2 sm:h-64',
       objectPos: 'object-center',
     },
     {
@@ -31,7 +32,7 @@ export default function Tourism() {
              language === 'es' ? 'Manantiales de Drilon' :
              'Drilon Springs & Swans',
       tag: language === 'sq' ? 'Parku Natyror' : 'Natural Park',
-      span: 'col-span-1 h-52 sm:h-60',
+      span: 'sm:col-span-1 sm:h-60',
       objectPos: 'object-center',
     },
     {
@@ -43,7 +44,7 @@ export default function Tourism() {
              language === 'es' ? 'Playa y Barcos Tradicionales' :
              'Lakeside Shore & Boats',
       tag: language === 'sq' ? 'Plazhi i Qytetit' : 'Lakeside Beach',
-      span: 'col-span-1 h-52 sm:h-60',
+      span: 'sm:col-span-1 sm:h-60',
       objectPos: 'object-center',
     },
     {
@@ -55,7 +56,7 @@ export default function Tourism() {
              language === 'es' ? 'Paisaje Invernal del Lago' :
              'Snowy Mountain Lake View',
       tag: language === 'sq' ? 'Pamje Magjepsëse' : 'Alpine Panorama',
-      span: 'col-span-2 h-52 sm:h-60',
+      span: 'sm:col-span-2 sm:h-60',
       objectPos: 'object-center',
     },
   ]
@@ -63,7 +64,7 @@ export default function Tourism() {
   return (
     <section
       id="tourism"
-      className="relative py-28 bg-white overflow-x-clip"
+      className="relative py-16 sm:py-24 lg:py-28 bg-white overflow-x-clip"
     >
       {/* Ambient orbs */}
       <div
@@ -78,32 +79,22 @@ export default function Tourism() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-10 sm:mb-16">
           <span className="inline-flex items-center gap-2 section-label">
             <Plane size={14} />
             {t.tourism.badge}
           </span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-slate-900 mb-4">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-900 mb-3 sm:mb-4">
             {t.tourism.title}
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-base leading-relaxed">
+          <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
             {t.tourism.subtitle}
           </p>
-        </motion.div>
+        </div>
 
         {/* Savings Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 rounded-3xl overflow-hidden"
+        <div
+          className="mb-12 sm:mb-16 rounded-3xl overflow-hidden"
           style={{
             background: 'linear-gradient(135deg, #2BC4B4 0%, #1aa89a 50%, #0d8f83 100%)',
           }}
@@ -131,31 +122,26 @@ export default function Tourism() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Photo Grid + Fun Facts */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start mb-16">
+        {/* Photo Grid + Places/Activities */}
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start mb-12 sm:mb-16">
 
-          {/* Photo collage */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45 }}
-          >
-            <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-6 flex items-center gap-2">
+          {/* Photo collage (horizontal swipe carousel on mobile, 2-col collage on sm+) */}
+          <div>
+            <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-slate-900 mb-5 sm:mb-6 flex items-center gap-2">
               <MapPin size={22} className="text-teal-500" />
               {t.tourism.lakeTitle}
             </h3>
-            <div className="grid grid-cols-2 gap-3.5">
+            <MobileCarousel
+              itemCount={photos.length}
+              breakpoint="sm"
+              gridClassName="sm:grid sm:grid-cols-2 sm:gap-3.5"
+            >
               {photos.map((photo, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.02 }}
-                  transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className={`relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 transition-transform duration-300 hover:-translate-y-1 ${photo.span}`}
+                  className={`w-[80vw] max-w-[320px] h-56 shrink-0 snap-start sm:w-auto sm:max-w-none relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 transition-transform duration-300 sm:hover:-translate-y-1 ${photo.span}`}
                 >
                   <img
                     src={photo.src}
@@ -175,19 +161,13 @@ export default function Tourism() {
                       {photo.label}
                     </span>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </div>
-          </motion.div>
+            </MobileCarousel>
+          </div>
 
           {/* Places to Visit & What to Do in Pogradec */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="space-y-4"
-          >
+          <div className="space-y-4">
             {/* Interactive Tab Switcher */}
             <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-teal-500/20 max-w-md mb-6">
               <button
@@ -287,15 +267,11 @@ export default function Tourism() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
 
         {/* Concierge Support */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.6 }}
+        <div
           className="glass-strong bg-white rounded-3xl p-6 sm:p-8 md:p-12 border border-teal-500/20 shadow-lg"
         >
           <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -320,9 +296,7 @@ export default function Tourism() {
                 <p className="text-slate-500 text-sm mb-1">Ready to combine treatment with travel?</p>
                 <p className="text-slate-900 font-display font-bold text-lg">Contact us today</p>
               </div>
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+              <a
                 href="https://wa.me/355692332227?text=Përshëndetje!%20Jam%20i%20interesuar%20për%20turizmin%20dentar%20në%20Pogradec."
                 target="_blank"
                 rel="noopener noreferrer"
@@ -330,7 +304,7 @@ export default function Tourism() {
               >
                 <Plane size={16} />
                 {t.tourism.cta}
-              </motion.a>
+              </a>
               <a
                 href="#contact"
                 className="text-teal-600 hover:text-teal-700 text-sm font-semibold transition-colors underline underline-offset-4"
@@ -339,7 +313,7 @@ export default function Tourism() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>

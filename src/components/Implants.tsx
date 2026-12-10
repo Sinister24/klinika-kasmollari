@@ -30,33 +30,22 @@ export default function Implants() {
   const { t } = useLanguage()
 
   return (
-    <section id="implants" className="relative py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
+    <section id="implants" className="relative py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#BFECE2] via-[#C8F0E8] to-[#BFECE2] overflow-x-clip border-y border-teal-500/20">
       {/* Decorative ambient background orb */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
            style={{background:'radial-gradient(circle,rgba(43,196,180,0.12) 0%,transparent 70%)',transform:'translate(30%,-50%)'}} />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-10 sm:mb-16">
           <span className="section-label">{t.implants.badge}</span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-slate-900 mb-4">{t.implants.title}</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-base">{t.implants.subtitle}</p>
-        </motion.div>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-900 mb-3 sm:mb-4">{t.implants.title}</h2>
+          <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">{t.implants.subtitle}</p>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start mb-24">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-16 sm:mb-24">
           
           {/* Left: Why MegaGen */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45 }}
-          >
+          <div>
             <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-6">{t.implants.why}</h3>
             <div className="space-y-3">
               {t.implants.features.map((f, i) => (
@@ -86,16 +75,11 @@ export default function Implants() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Healing timeline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.02 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-          >
-            <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-8">{t.implants.timeline.title}</h3>
+          <div>
+            <h3 className="font-display font-bold text-2xl md:text-3xl text-slate-900 mb-6 sm:mb-8">{t.implants.timeline.title}</h3>
             <div className="relative">
               {/* Progress Line */}
               <div className="absolute left-5 top-2 bottom-2 w-0.5 bg-teal-500/25" />
@@ -116,23 +100,18 @@ export default function Implants() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* FAQ Accordion */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h3 className="font-display font-bold text-3xl text-slate-900 mb-8 text-center">{t.implants.faq.title}</h3>
+        <div>
+          <h3 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-6 sm:mb-8 text-center">{t.implants.faq.title}</h3>
           <div className="max-w-2xl mx-auto space-y-3.5">
             {t.implants.faq.items.map((item, i) => (
               <FAQItem key={i} q={item.q} a={item.a} />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

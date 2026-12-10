@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 
@@ -43,19 +42,13 @@ export default function Testimonials() {
   const doubled = [...reviews, ...reviews]
 
   return (
-    <section className="relative py-28 bg-white overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-6 mb-16 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
+    <section className="relative py-16 sm:py-24 lg:py-28 bg-white overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-6 mb-10 sm:mb-16 relative z-10">
+        <div className="text-center">
           <span className="section-label">{t.testimonials.badge}</span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-slate-900 mb-4">{t.testimonials.title}</h2>
-          <p className="text-slate-600 max-w-xl mx-auto text-base">{t.testimonials.subtitle}</p>
-        </motion.div>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-900 mb-3 sm:mb-4">{t.testimonials.title}</h2>
+          <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">{t.testimonials.subtitle}</p>
+        </div>
       </div>
 
       {/* Infinite marquee row 1 */}
