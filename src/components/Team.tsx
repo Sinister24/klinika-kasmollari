@@ -25,7 +25,7 @@ export default function Team() {
         <MobileCarousel
           itemCount={doctors.length}
           breakpoint="md"
-          gridClassName="md:grid md:grid-cols-3 md:gap-8"
+          gridClassName="md:grid md:grid-cols-3 md:gap-5 lg:gap-8"
         >
           {doctors.map((doc) => {
             const info = t.team.doctors[doc.key as keyof typeof t.team.doctors]
@@ -37,7 +37,7 @@ export default function Team() {
                 <div className="glass bg-white rounded-3xl overflow-hidden transition-all duration-500 hover:border-teal-500/40 hover:shadow-[0_15px_40px_rgba(43,196,180,.15)] border border-teal-500/20 shadow-sm h-full">
                   
                   {/* Portrait photo */}
-                  <div className="relative h-64 sm:h-72 overflow-hidden bg-slate-50">
+                  <div className="relative h-64 md:h-52 lg:h-72 overflow-hidden bg-slate-50">
                     <img src={doc.img} alt={info.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0" style={{background:'linear-gradient(to top, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.2) 35%, transparent 100%)'}} />
                     <div className="absolute top-4 right-4 glass-strong bg-white/90 px-3 py-1 rounded-full shadow-sm border border-teal-500/20">

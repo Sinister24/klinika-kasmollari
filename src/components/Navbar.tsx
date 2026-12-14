@@ -58,15 +58,15 @@ export default function Navbar() {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-[1020] transition-all duration-500 ${
           scrolled
             ? 'glass-strong py-3 shadow-[0_4px_25px_rgba(43,196,180,0.12)] border-b border-teal-500/15'
-            : 'py-5 bg-white/70 backdrop-blur-md border-b border-teal-500/10'
+            : 'py-4 lg:py-5 bg-white/80 backdrop-blur-md border-b border-teal-500/10'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <a href="#" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-1 ring-teal-500/30 group-hover:ring-teal-500/70 transition-all duration-300 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+          <a href="#" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-teal-500/30 group-hover:ring-teal-500/70 transition-all duration-300 shadow-sm">
               <img src="/images/logo.jpg" alt="K" className="w-full h-full object-cover" />
             </div>
             <div className="leading-tight">
@@ -75,11 +75,11 @@ export default function Navbar() {
             </div>
           </a>
 
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-7">
             {navLinks.map(link => (
               <li key={link.href}>
                 <button onClick={() => scrollTo(link.href)}
-                  className="text-sm font-medium text-slate-700 hover:text-teal-600 transition-colors duration-200 relative group py-1">
+                  className="text-[13px] xl:text-sm font-medium text-slate-700 hover:text-teal-600 transition-colors duration-200 relative group py-1 whitespace-nowrap">
                   {link.label}
                   <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-teal-500 group-hover:w-full transition-all duration-300 rounded-full" />
                 </button>
@@ -87,7 +87,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {/* Language Switcher */}
             <div ref={langRef} className="relative hidden sm:block">
               <button onClick={() => setLangOpen(v => !v)}
@@ -125,54 +125,62 @@ export default function Navbar() {
             </div>
 
             <a href="https://wa.me/355692332227" target="_blank" rel="noreferrer"
-               className="hidden sm:flex items-center gap-2 btn-primary text-sm py-2 px-5">
+               className="hidden sm:flex items-center gap-2 btn-primary text-xs xl:text-sm py-2 px-4 xl:px-5 whitespace-nowrap">
               <Phone size={14} />
               {t.nav.bookNow}
             </a>
 
-            <button onClick={() => setMobileOpen(v => !v)} className="lg:hidden text-slate-800 p-1">
+            <button onClick={() => setMobileOpen(v => !v)} aria-label="Toggle Menu" className="lg:hidden text-slate-800 p-1.5 rounded-xl hover:bg-teal-50 transition-colors">
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile & Tablet Drawer Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl flex flex-col pt-24 px-6 sm:px-8 gap-4 border-l border-teal-500/20 shadow-2xl overflow-y-auto overscroll-contain max-h-screen pb-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-[1010] bg-slate-900/25 backdrop-blur-xs lg:hidden"
           >
-            {navLinks.map((link, i) => (
-              <motion.button key={link.href}
-                initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => scrollTo(link.href)}
-                className="text-left text-xl sm:text-2xl font-display font-semibold text-slate-800 hover:text-teal-600 transition-colors py-1">
-                {link.label}
-              </motion.button>
-            ))}
-            <div className="flex gap-2 mt-2 flex-wrap">
-              {LANGUAGES.map(lang => (
-                <button key={lang.code}
-                  onClick={() => { setLanguage(lang.code as Language); setMobileOpen(false) }}
-                  className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
-                    language === lang.code
-                      ? 'bg-teal-500/15 text-teal-700 border-teal-500/40'
-                      : 'bg-slate-100 text-slate-600 border-slate-200'
-                  }`}>
-                  {lang.flag} {lang.label}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'tween', duration: 0.25 }}
+              onClick={e => e.stopPropagation()}
+              className="ml-auto h-full w-full sm:max-w-md bg-white/98 backdrop-blur-xl flex flex-col pt-24 px-6 sm:px-10 gap-3.5 border-l border-teal-500/20 shadow-2xl overflow-y-auto overscroll-contain pb-12"
+            >
+              {navLinks.map((link) => (
+                <button key={link.href}
+                  onClick={() => scrollTo(link.href)}
+                  className="text-left text-xl sm:text-2xl font-display font-semibold text-slate-800 hover:text-teal-600 transition-colors py-1.5 border-b border-slate-100/80 last:border-none">
+                  {link.label}
                 </button>
               ))}
-            </div>
-            <a href="https://wa.me/355692332227" target="_blank" rel="noreferrer"
-               className="btn-primary text-center mt-3 py-3" onClick={() => setMobileOpen(false)}>
-              {t.nav.bookNow}
-            </a>
+              <div className="flex gap-2 mt-3 flex-wrap">
+                {LANGUAGES.map(lang => (
+                  <button key={lang.code}
+                    onClick={() => { setLanguage(lang.code as Language); setMobileOpen(false) }}
+                    className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                      language === lang.code
+                        ? 'bg-teal-500/15 text-teal-700 border-teal-500/40'
+                        : 'bg-slate-100 text-slate-600 border-slate-200'
+                    }`}>
+                    {lang.flag} {lang.label}
+                  </button>
+                ))}
+              </div>
+              <a href="https://wa.me/355692332227" target="_blank" rel="noreferrer"
+                 className="btn-primary text-center mt-4 py-3" onClick={() => setMobileOpen(false)}>
+                {t.nav.bookNow}
+              </a>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

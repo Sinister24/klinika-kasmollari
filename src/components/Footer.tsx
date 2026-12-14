@@ -14,7 +14,7 @@ export default function Footer() {
     { href: '#gallery',  label: t.nav.gallery  },
     { href: '#contact',  label: t.nav.contact  },
   ]
-  const scrollTo = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  const scrollTo = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
     <footer className="relative bg-white overflow-x-clip border-t-2 border-teal-500/20">
@@ -22,11 +22,11 @@ export default function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-0.5"
            style={{ background: 'linear-gradient(90deg, transparent, rgba(43,196,180,0.5), transparent)' }} />
       
-      <div className="max-w-7xl mx-auto px-6 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <div className="max-w-7xl mx-auto px-6 pt-14 sm:pt-16 pb-10 sm:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-12 sm:mb-16">
           
           {/* Brand Column */}
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 rounded-2xl overflow-hidden ring-1 ring-teal-500/30 shadow-md">
                 <img src="/images/logo.jpg" alt="K" className="w-full h-full object-cover" />

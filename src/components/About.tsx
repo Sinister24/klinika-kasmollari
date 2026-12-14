@@ -51,7 +51,7 @@ export default function About() {
           </div>
 
           {/* Right Collage */}
-          <div className="relative mt-4 sm:mt-0">
+          <div className="relative mt-4 sm:mt-0 px-2 sm:px-6 lg:px-0">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img src="/images/treatment-room-1.jpg" alt="Interior" loading="lazy" decoding="async" className="w-full h-[320px] sm:h-[480px] object-cover" />
               <div className="absolute inset-0" style={{background:'linear-gradient(to top,rgba(15,23,42,0.45) 0%,transparent 40%)'}} />

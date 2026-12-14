@@ -100,7 +100,7 @@ export default function Hero() {
         <div className="absolute inset-0" style={{background:'linear-gradient(to bottom,rgba(237,251,247,0.55) 0%,rgba(255,255,255,0.68) 100%)'}} />
       </motion.div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16 sm:pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-20 sm:pb-24">
         <motion.div variants={c} initial="hidden" animate="show">
           
           {/* Location badge */}
@@ -111,12 +111,12 @@ export default function Hero() {
             </span>
           </motion.div>
 
-          {/* Main Title — Large all-caps block with mobile-safe scaling */}
+          {/* Main Title — Fluid all-caps block scaling cleanly across phones, iPads & desktops */}
           <motion.div variants={item} className="mb-5 sm:mb-6">
-            <h1 className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] text-slate-900 leading-[0.95] tracking-tight">
+            <h1 className="font-display font-black text-[clamp(2.85rem,9vw,8.25rem)] text-slate-900 leading-[0.95] tracking-tight">
               KLINIKA
             </h1>
-            <h1 className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-[8.5rem] leading-[0.95] tracking-tight bg-gradient-to-r from-teal-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent pb-2">
+            <h1 className="font-display font-black text-[clamp(2.85rem,9vw,8.25rem)] leading-[0.95] tracking-tight bg-gradient-to-r from-teal-500 via-teal-600 to-emerald-600 bg-clip-text text-transparent pb-2">
               KASMOLLARI
             </h1>
           </motion.div>

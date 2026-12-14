@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plane, Check, Languages, MapPin, Compass, Utensils, Bike, Waves, Sun } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
-import { MobileCarousel } from './ui/MobileCarousel'
 
 export default function Tourism() {
   const { t, language } = useLanguage()
@@ -20,7 +19,7 @@ export default function Tourism() {
              language === 'es' ? 'Pogradec y el Lago Ohrid' :
              'Pogradec & Lake Ohrid Panorama',
       tag: language === 'sq' ? 'Pamje Panoramike' : 'Panoramic View',
-      span: 'sm:col-span-2 sm:h-64',
+      span: 'col-span-2 h-56 sm:h-64',
       objectPos: 'object-center',
     },
     {
@@ -32,7 +31,7 @@ export default function Tourism() {
              language === 'es' ? 'Manantiales de Drilon' :
              'Drilon Springs & Swans',
       tag: language === 'sq' ? 'Parku Natyror' : 'Natural Park',
-      span: 'sm:col-span-1 sm:h-60',
+      span: 'col-span-1 h-48 sm:h-60',
       objectPos: 'object-center',
     },
     {
@@ -44,7 +43,7 @@ export default function Tourism() {
              language === 'es' ? 'Playa y Barcos Tradicionales' :
              'Lakeside Shore & Boats',
       tag: language === 'sq' ? 'Plazhi i Qytetit' : 'Lakeside Beach',
-      span: 'sm:col-span-1 sm:h-60',
+      span: 'col-span-1 h-48 sm:h-60',
       objectPos: 'object-center',
     },
     {
@@ -56,7 +55,7 @@ export default function Tourism() {
              language === 'es' ? 'Paisaje Invernal del Lago' :
              'Snowy Mountain Lake View',
       tag: language === 'sq' ? 'Pamje Magjepsëse' : 'Alpine Panorama',
-      span: 'sm:col-span-2 sm:h-60',
+      span: 'col-span-2 h-52 sm:h-60',
       objectPos: 'object-center',
     },
   ]
@@ -127,21 +126,17 @@ export default function Tourism() {
         {/* Photo Grid + Places/Activities */}
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start mb-12 sm:mb-16">
 
-          {/* Photo collage (horizontal swipe carousel on mobile, 2-col collage on sm+) */}
+          {/* Photo collage */}
           <div>
             <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-slate-900 mb-5 sm:mb-6 flex items-center gap-2">
               <MapPin size={22} className="text-teal-500" />
               {t.tourism.lakeTitle}
             </h3>
-            <MobileCarousel
-              itemCount={photos.length}
-              breakpoint="sm"
-              gridClassName="sm:grid sm:grid-cols-2 sm:gap-3.5"
-            >
+            <div className="grid grid-cols-2 gap-3.5">
               {photos.map((photo, i) => (
                 <div
                   key={i}
-                  className={`w-[80vw] max-w-[320px] h-56 shrink-0 snap-start sm:w-auto sm:max-w-none relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 transition-transform duration-300 sm:hover:-translate-y-1 ${photo.span}`}
+                  className={`relative rounded-2xl overflow-hidden group cursor-pointer shadow-md border border-teal-500/15 transition-transform duration-300 sm:hover:-translate-y-1 ${photo.span}`}
                 >
                   <img
                     src={photo.src}
@@ -151,7 +146,7 @@ export default function Tourism() {
                     className={`w-full h-full object-cover ${photo.objectPos} transition-transform duration-700 group-hover:scale-105`}
                   />
                   <div
-                    className="absolute inset-0 flex flex-col justify-end p-4 pointer-events-none"
+                    className="absolute inset-0 flex flex-col justify-end p-3.5 sm:p-4 pointer-events-none"
                     style={{ background: 'linear-gradient(to top, rgba(15,23,42,.88) 0%, rgba(15,23,42,.3) 50%, transparent 100%)' }}
                   >
                     <span className="text-[10px] font-bold text-teal-300 uppercase tracking-wider mb-0.5">
@@ -163,13 +158,13 @@ export default function Tourism() {
                   </div>
                 </div>
               ))}
-            </MobileCarousel>
+            </div>
           </div>
 
           {/* Places to Visit & What to Do in Pogradec */}
           <div className="space-y-4">
             {/* Interactive Tab Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-teal-500/20 max-w-md mb-6">
+            <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-teal-500/20 max-w-lg mb-6">
               <button
                 onClick={() => setActiveTab('places')}
                 className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 text-center ${

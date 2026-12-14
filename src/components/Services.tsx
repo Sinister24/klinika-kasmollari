@@ -24,7 +24,7 @@ export default function Services() {
         <MobileCarousel
           itemCount={services.length}
           breakpoint="sm"
-          gridClassName="sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:gap-5"
+          gridClassName="sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:gap-4 xl:gap-5"
         >
           {services.map((service, i) => {
             const Icon = ICONS[i]

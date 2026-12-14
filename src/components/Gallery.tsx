@@ -9,43 +9,43 @@ const cases = [
 ]
 
 const clinicEnvironment = [
-  // Top row on desktop: 3 square photos
+  // Top row on desktop (lg+): 3 square photos; uniform 1:1 on mobile & tablet 2-col grid
   {
     src: '/images/doctors-xray-analysis.jpg',
     title: 'Advanced Digital Diagnostics',
     subtitle: 'Precision imaging & treatment planning',
-    desktopAspect: 'sm:aspect-square',
+    desktopAspect: 'lg:aspect-square',
   },
   {
     src: '/images/splat-products.jpg',
     title: 'Splat Products',
     subtitle: 'Premium oral care available at our clinic',
-    desktopAspect: 'sm:aspect-square',
+    desktopAspect: 'lg:aspect-square',
   },
   {
     src: '/images/case-implant-closeup.jpg',
     title: 'Removable Dental Prosthetics',
     subtitle: 'Precision full-arch removable prostheses',
-    desktopAspect: 'sm:aspect-square',
+    desktopAspect: 'lg:aspect-square',
   },
-  // Bottom row on desktop: 3 landscape photos
+  // Bottom row on desktop (lg+): 3 landscape photos
   {
     src: '/images/clinic-exterior.jpg',
     title: 'Klinika Kasmollari',
     subtitle: 'Rruga 1 Qershori, Pogradec',
-    desktopAspect: 'sm:aspect-[4/3]',
+    desktopAspect: 'lg:aspect-[4/3]',
   },
   {
     src: '/images/clinic-glass.jpg',
     title: 'Modern Clinic Interior',
     subtitle: 'Welcoming & serene patient lounge',
-    desktopAspect: 'sm:aspect-[4/3]',
+    desktopAspect: 'lg:aspect-[4/3]',
   },
   {
     src: '/images/treatment-room-1.jpg',
     title: 'Specialized Operatory Suite',
     subtitle: 'Comfort-focused clinical care',
-    desktopAspect: 'sm:aspect-[4/3]',
+    desktopAspect: 'lg:aspect-[4/3]',
   },
 ]
 
@@ -141,7 +141,7 @@ export default function Gallery() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div
-                  className="absolute inset-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5"
+                  className="absolute inset-0 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5"
                   style={{ background: 'linear-gradient(to top, rgba(15,23,42,.92) 0%, rgba(15,23,42,.3) 50%, transparent 100%)' }}
                 >
                   <span className="text-white font-display font-semibold text-xs sm:text-sm tracking-wide">{item.title}</span>
